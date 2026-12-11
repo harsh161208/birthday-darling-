@@ -1,98 +1,262 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday Darling! 🎂✨</title>
-    <style>
-        body {
-            background: linear-gradient(135deg, #1a1025, #2b1738);
-            color: #ffffff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-            box-sizing: border-box;
-            text-align: center;
-        }
-        .card {
-            background: rgba(255, 255, 255, 0.07);
-            padding: 32px;
-            border-radius: 24px;
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            max-width: 460px;
-            width: 100%;
-        }
-        .tag {
-            display: inline-block;
-            background: rgba(244, 114, 182, 0.18);
-            color: #f9a8d4;
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 14px;
-        }
-        h1 {
-            color: #ff85a1;
-            font-size: 2.15rem;
-            margin: 8px 0 16px;
-        }
-        p {
-            font-size: 1.08rem;
-            line-height: 1.7;
-            color: #f3e8ff;
-            margin-bottom: 14px;
-        }
-        .btn {
-            margin-top: 18px;
-            padding: 13px 26px;
-            background: linear-gradient(135deg, #ec4899, #a855f7);
-            border: none;
-            color: white;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 28px;
-            cursor: pointer;
-            transition: transform 0.25s ease;
-            box-shadow: 0 8px 22px rgba(236, 72, 153, 0.35);
-        }
-        .btn:hover {
-            transform: scale(1.05);
-        }
-        #special-box {
-            display: none;
-            margin-top: 20px;
-            padding: 16px;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.09);
-            color: #fbcfe8;
-            font-size: 1rem;
-            line-height: 1.65;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Darling ✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #3b1749, #16091f 70%);
+      color: #fff;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    /* Floating background sparkles */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 182, 217, 0.55);
+      animation: floatUp 7s linear infinite;
+    }
+
+    .dot:nth-child(1) { left: 12%; animation-delay: 0s; width: 6px; height: 6px; }
+    .dot:nth-child(2) { left: 28%; animation-delay: 1.5s; width: 10px; height: 10px; }
+    .dot:nth-child(3) { left: 46%; animation-delay: 3s; width: 7px; height: 7px; }
+    .dot:nth-child(4) { left: 65%; animation-delay: 0.8s; width: 9px; height: 9px; }
+    .dot:nth-child(5) { left: 82%; animation-delay: 2.4s; width: 6px; height: 6px; }
+    .dot:nth-child(6) { left: 92%; animation-delay: 4s; width: 8px; height: 8px; }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) scale(0.6);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.9;
+      }
+      85% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-12vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      min-height: 360px;
+    }
+
+    .page {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 26px;
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateX(45px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .page.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .page.exit {
+      opacity: 0;
+      transform: translateX(-45px) scale(0.96);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(244, 114, 182, 0.2);
+      color: #fbcfe8;
+      font-size: 0.8rem;
+      letter-spacing: 0.6px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .emoji-hero {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      animation: pulseBeat 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    h1, h2 {
+      color: #ff8fb1;
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.65rem; }
+
+    p {
+      color: #f5e9ff;
+      font-size: 1.04rem;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #ec4899, #9333ea);
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 28px rgba(236, 72, 153, 0.55);
+    }
+
+    .dots-nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .step-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .step-dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: #ff8fb1;
+    }
+  </style>
 </head>
 <body>
-    <div class="card">
-        <div class="tag">13 DECEMBER • SPECIAL DAY</div>
-        <h1>Happy Birthday, Darling! 🎂🌸</h1>
-        <p>Har baat samajhne wali, itni care karne wali, aur thoda sa jaldi gussa ho jaane wali—tumhari har baat bohot khaas hai!</p>
-        <p>Jitni care tum karti ho, usse zyada main bhi hamesha tumhare saath aur tumhari care ke liye khada hu. ✨</p>
-        <button class="btn" onclick="openSurprise()">Tap for Surprise Note 🎁</button>
-        <div id="special-box">
-            "Aaj ke din koi gussa nahi, bas full smile aur khushiyan! Tumhari care aur samajh meri life ki sabse badi taqat hai. Aise hi haste raho aur hamesha khush raho, Darling! Happy Birthday! 💖🎉"
-        </div>
+  <div class="sparkles">
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+
+  <div class="stage">
+    <!-- PAGE 1 -->
+    <div class="page active" id="page1">
+      <div class="pill">SPECIAL SURPRISE</div>
+      <div class="emoji-hero">✨🎁✨</div>
+      <h1>Hey Darling!</h1>
+      <p>Aaj ka din sirf tumhare liye hai. Ek chhota sa surprise tayar kiya hai—chalo aage dekhte hain!</p>
+      <button class="btn" onclick="goToPage(2)">Open Surprise →</button>
+      <div class="dots-nav">
+        <span class="step-dot active"></span>
+        <span class="step-dot"></span>
+        <span class="step-dot"></span>
+      </div>
     </div>
 
-    <script>
-        function openSurprise() {
-            document.getElementById("special-box").style.display = "block";
-        }
-    </script>
+    <!-- PAGE 2 -->
+    <div class="page" id="page2">
+      <div class="pill">PAGE 2 OF 3 • CARE & GUSSA</div>
+      <div class="emoji-hero">😅💖</div>
+      <h2>Har Baat Samajhne Wali</h2>
+      <p>Jo meri har achhi-buri baat samajhti ho, itni care karti ho, aur thoda jaldi gussa bhi ho jaati ho—tumhari har ada sabse alag aur khaas hai. Main bhi hamesha tumhari care ke liye saath hu.</p>
+      <button class="btn" onclick="goToPage(3)">Next Page →</button>
+      <div class="dots-nav">
+        <span class="step-dot"></span>
+        <span class="step-dot active"></span>
+        <span class="step-dot"></span>
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="page3">
+      <div class="pill">PAGE 3 OF 3 • HAPPY BIRTHDAY</div>
+      <div class="emoji-hero">🎂🌸🎉</div>
+      <h2>Happy Birthday, Darling!</h2>
+      <p>Aaj koi gussa nahi, bas full smile aur khushiyan! Naya saal tumhari zindagi mein dhher saari khushi, sukoon aur kamyabi lekar aaye. Always keep smiling!</p>
+      <button class="btn" onclick="goToPage(1)">Replay From Start ↺</button>
+      <div class="dots-nav">
+        <span class="step-dot"></span>
+        <span class="step-dot"></span>
+        <span class="step-dot active"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentPage = 1;
+
+    function goToPage(nextPage) {
+      if (nextPage === currentPage) return;
+
+      const currentEl = document.getElementById("page" + currentPage);
+      const nextEl = document.getElementById("page" + nextPage);
+
+      currentEl.classList.remove("active");
+      currentEl.classList.add("exit");
+
+      setTimeout(() => {
+        currentEl.classList.remove("exit");
+      }, 550);
+
+      nextEl.classList.add("active");
+      currentPage = nextPage;
+    }
+  </script>
 </body>
 </html>
